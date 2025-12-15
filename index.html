@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Happy Birthday My Love</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;height:100vh;
+    background:radial-gradient(circle at bottom,#1b2735,#090a0f);
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+    display:flex;justify-content:center;align-items:center;
+    color:#fff;
+}
+canvas{position:fixed;inset:0;z-index:1}
+
+/* START */
+.start-screen{
+    position:fixed;inset:0;
+    background:radial-gradient(circle,#ff7eb3,#ff4081);
+    display:flex;justify-content:center;align-items:center;
+    z-index:50;
+}
+.start-btn{
+    padding:12px 26px;font-size:16px;
+    border:none;border-radius:25px;
+    background:#fff;color:#ff4081;
+    font-weight:600;
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
+    animation:pulse 1.4s infinite;
+}
+@keyframes pulse{50%{transform:scale(1.1)}}
+
+/* CARD */
+.card{
+    position:relative;z-index:5;
+    background:rgba(255,255,255,.97);
+    color:#333;
+    padding:26px;border-radius:22px;
+    width:92%;max-width:380px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+    display:none;
+    animation:fadeIn .8s ease;
+}
+h1{color:#ff4081;font-size:24px}
+p{font-size:16px;line-height:1.6}
+button{
+    width:100%;margin-top:14px;
+    padding:14px;font-size:16px;
+    border:none;border-radius:30px;
+    background:linear-gradient(135deg,#ff4081,#ff79a8);
+    color:#fff;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}}
+
+/* THƯ */
+.popup{
+    position:fixed;inset:0;
+    background:rgba(0,0,0,.6);
+    display:none;justify-content:center;align-items:center;
+    z-index:30;
+}
+.popup-box{
+    background:#fff;color:#333;
+    width:90%;max-width:360px;
+    padding:25px;border-radius:20px;
+    text-align:center;
+}
+
+/* BÁNH */
+.cake-popup{
+    position:fixed;inset:0;
+    background:rgba(0,0,0,.6);
+    display:none;justify-content:center;align-items:center;
+    z-index:25;
+}
+.cake-box{
+    background:#fff;color:#333;
+    width:90%;max-width:340px;
+    padding:25px;border-radius:22px;
+    text-align:center;
+    animation:fadeIn .5s ease;
+}
+.cake-icon{
+    font-size:90px;
+    animation:bounce 1.2s infinite;
+}
+.cake-text{
+    margin-top:10px;
+    color:#ff4081;
+    font-weight:600;
+    line-height:1.6;
+}
+@keyframes bounce{50%{transform:translateY(-8px)}}
+</style>
+</head>
+
+<body>
+
+<canvas id="fx"></canvas>
+
+<!-- START -->
+<div class="start-screen" id="startScreen">
+    <button class="start-btn" onclick="enter()">Bấm vào đây 💖</button>
+</div>
+
+<!-- CARD -->
+<div class="card" id="card">
+    <h1>🎂 Chúc mừng sinh nhật Bé yêu 🎂</h1>
+    <p>Tuổi mới mong Bé luôn vui vẻ,<br>xinh đẹp và hạnh phúc mỗi ngày 💕</p>
+
+    <button onclick="openCake()">🎂 Xem điều bất ngờ 🎂</button>
+    <button onclick="openLetter()">💌 Anh có điều muốn nói 💌</button>
+</div>
+
+<!-- BÁNH -->
+<div class="cake-popup" id="cakePopup">
+    <div class="cake-box">
+        <div class="cake-icon">🎂</div>
+        <div class="cake-text">
+            🎉 Chúc mừng sinh nhật Bé 🎉<br>
+            Mong Bé luôn mỉm cười và hạnh phúc 💖
+        </div>
+        <button onclick="closeCake()">Đóng</button>
+    </div>
+</div>
+
+<!-- THƯ -->
+<div class="popup" id="popup">
+    <div class="popup-box">
+        <h2 style="color:#ff4081">Gửi em 💖</h2>
+        <p>
+            Hôm nay là ngày 15-12-2025 là một ngày rất đặc biệt,ngày mà 23 năm trước có một Công Chúa nhỏ ra đời và hôm nay cũng là một ngày đặc biệt của Công Chúa nhỏ ấy. Anh muốn nói với Công Chúa nhỏ của anh rằng<br><br>
+            Chúng ta yêu nhau đến nay cũng được gần 3 năm rồi , khoảng thời gian không ngắn cũng không dài, một khoảng thời gian đủ để chúng ta hiểu từng cái đẹp cái xấu của nhau mặc dù chưa thể hết được nhưng chúng ta sẽ cố gắng để tìm hiểu tất cả về nhau em nhé. Chúc Em có một ngày Sinh Nhật thật vui vẻ , hành phúc, chúc em luôn vui vẻ luôn mỉm cười và luôn tích cực , hạn chế suy nghĩ tiêu cực và đặc biệt là Yêu Chồng nhiều hơn nha 😍😍😘😘😘😘😘<br><br>
+            HappyBirthday Vợ Yêu❤️<br><br>
+            Nguyễn Thị Ngọc Hạnh🎂 🍰
+        </p>
+        <button onclick="closeLetter()">Đóng</button>
+    </div>
+</div>
+
+<script>
+const canvas=document.getElementById("fx");
+const ctx=canvas.getContext("2d");
+let w,h;
+function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight}
+resize();onresize=resize;
+
+let hearts=[],fireworks=[],run=false;
+
+class Heart{
+    constructor(){this.x=Math.random()*w;this.y=-20;this.v=Math.random()*1.5+1;this.s=Math.random()*10+12}
+    u(){this.y+=this.v;if(this.y>h)this.y=-20}
+    d(){ctx.font=this.s+"px Arial";ctx.fillStyle="rgba(255,64,129,.8)";ctx.fillText("❤",this.x,this.y)}
+}
+class Firework{
+    constructor(x,y){this.p=[];for(let i=0;i<40;i++)this.p.push({x,y,a:Math.random()*6.28,s:Math.random()*3+1,l:1})}
+    u(){this.p.forEach(o=>{o.x+=Math.cos(o.a)*o.s;o.y+=Math.sin(o.a)*o.s;o.l-=.03})}
+    d(){this.p.forEach(o=>{ctx.fillStyle=`rgba(255,${150+Math.random()*100},${150+Math.random()*100},${o.l})`;ctx.beginPath();ctx.arc(o.x,o.y,2,0,6.28);ctx.fill()})}
+}
+
+function enter(){
+    startScreen.style.display="none";
+    card.style.display="block";
+    if(run) return;
+    run=true;
+    for(let i=0;i<25;i++) hearts.push(new Heart());
+    setInterval(()=>fireworks.push(new Firework(Math.random()*w,Math.random()*h*.5)),700);
+}
+
+function openCake(){cakePopup.style.display="flex"}
+function closeCake(){cakePopup.style.display="none"}
+function openLetter(){popup.style.display="flex"}
+function closeLetter(){popup.style.display="none"}
+
+(function anim(){
+    ctx.clearRect(0,0,w,h);
+    if(run){
+        hearts.forEach(h=>{h.u();h.d()});
+        fireworks.forEach((f,i)=>{f.u();f.d();if(f.p[0].l<=0)fireworks.splice(i,1)});
+    }
+    requestAnimationFrame(anim);
+})();
+</script>
+
+</body>
+</html>
